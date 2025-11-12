@@ -1,0 +1,280 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Futuristic Weather App Design System */
+
+@layer base {
+  :root {
+    /* Softer Dark Theme */
+    --background: 220 27% 8%;
+    --background-gradient: linear-gradient(135deg, hsl(220 27% 8%), hsl(230 35% 12%));
+    --foreground: 210 40% 95%;
+
+    /* Subtle Glass Cards */
+    --card: 220 27% 12%;
+    --card-foreground: 210 40% 95%;
+    --card-glass: hsla(220, 27%, 12%, 0.8);
+    --card-border: hsla(210, 40%, 70%, 0.2);
+
+    /* Softer Accents */
+    --primary: 200 80% 60%;  /* Softer Blue */
+    --primary-foreground: 220 27% 8%;
+    --primary-glow: 200 80% 70%;
+    --primary-soft: hsla(200, 80%, 60%, 0.1);
+
+    /* Muted Secondary */
+    --secondary: 260 50% 65%;  /* Softer Purple */
+    --secondary-foreground: 210 40% 95%;
+    --secondary-glow: 260 50% 75%;
+
+    /* UI Elements */
+    --muted: 220 27% 18%;
+    --muted-foreground: 220 15% 70%;
+
+    --accent: 140 60% 55%;  /* Softer Green */
+    --accent-foreground: 220 27% 8%;
+    --accent-glow: 140 60% 65%;
+
+    /* Status Colors */
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 210 40% 95%;
+    --warning: 40 80% 60%;
+    --success: 120 60% 50%;
+
+    /* Softer Borders & Inputs */
+    --border: hsla(220, 27%, 25%, 0.6);
+    --input: hsla(220, 27%, 16%, 0.9);
+    --input-border: hsla(200, 80%, 60%, 0.2);
+    --ring: 200 80% 60%;
+
+    --radius: 1rem;
+
+    /* Subtle Shadows & Glows */
+    --shadow-neon: 0 0 15px hsla(200, 80%, 60%, 0.2);
+    --shadow-glow: 0 0 25px hsla(200, 80%, 60%, 0.15);
+    --shadow-soft: 0 4px 20px hsla(220, 27%, 0%, 0.4);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: var(--background-gradient);
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  /* Glass Morphism Card */
+  .glass-card {
+    @apply backdrop-blur-md bg-card/70 border border-card-border rounded-xl;
+    box-shadow: var(--shadow-soft), inset 0 1px 0 hsla(255, 255%, 255%, 0.1);
+  }
+
+  /* Subtle Glow Effects */
+  .neon-glow {
+    @apply text-primary;
+    text-shadow: 0 0 8px hsl(var(--primary-glow) / 0.3);
+    filter: drop-shadow(0 0 4px hsl(var(--primary-glow) / 0.2));
+  }
+
+  .neon-border {
+    border: 1px solid hsl(var(--primary) / 0.2);
+    box-shadow: 0 0 15px hsl(var(--primary) / 0.1), inset 0 0 15px hsl(var(--primary) / 0.05);
+  }
+
+  /* Gentle Animations */
+  .pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite alternate;
+  }
+
+  .float-animation {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .weather-icon {
+    @apply transition-all duration-300 hover:scale-110;
+    filter: drop-shadow(0 0 10px hsl(var(--primary) / 0.3));
+  }
+
+  /* Interactive Elements */
+  .cyber-button {
+    @apply relative px-6 py-3 font-medium text-primary bg-primary-soft border border-primary/20 rounded-lg;
+    @apply transition-all duration-300 hover:bg-primary/5 hover:border-primary/30 hover:shadow-neon;
+    @apply active:scale-95;
+  }
+
+  .cyber-input {
+    @apply bg-input border border-input-border rounded-lg px-4 py-3 text-foreground;
+    @apply focus:border-primary focus:ring-2 focus:ring-primary/10 focus:shadow-neon;
+    @apply transition-all duration-300;
+  }
+}
+
+@layer utilities {
+  /* Animation Keyframes */
+  @keyframes pulse-glow {
+    0% {
+      text-shadow: 0 0 4px hsl(var(--primary-glow) / 0.3), 0 0 8px hsl(var(--primary-glow) / 0.2);
+    }
+    100% {
+      text-shadow: 0 0 8px hsl(var(--primary-glow) / 0.4), 0 0 16px hsl(var(--primary-glow) / 0.3);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes fade-in-up {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scale-in {
+    0% {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Weather-specific animations */
+  @keyframes rainDrop {
+    0% { 
+      transform: translateY(-100vh) rotate(15deg); 
+      opacity: 0; 
+    }
+    10% { 
+      opacity: 1; 
+    }
+    90% { 
+      opacity: 1; 
+    }
+    100% { 
+      transform: translateY(100vh) rotate(15deg); 
+      opacity: 0; 
+    }
+  }
+
+  @keyframes snowFall {
+    0% { 
+      transform: translateY(-100vh) rotate(0deg); 
+      opacity: 0; 
+    }
+    10% { 
+      opacity: 1; 
+    }
+    90% { 
+      opacity: 1; 
+    }
+    100% { 
+      transform: translateY(100vh) rotate(360deg); 
+      opacity: 0; 
+    }
+  }
+
+  @keyframes lightning {
+    0%, 90%, 100% { 
+      opacity: 0; 
+    }
+    5%, 15% { 
+      opacity: 1; 
+    }
+  }
+
+  /* Animation Classes */
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.4s ease-out;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite alternate;
+  }
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+}
